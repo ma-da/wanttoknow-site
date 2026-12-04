@@ -18,6 +18,7 @@ Markdown to HTML at the API boundary.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
 from typing import Literal
@@ -28,6 +29,7 @@ import re
 import sqlite3
 
 import markdown
+from filelock import FileLock
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -1437,12 +1439,147 @@ def _options_sync() -> dict[str, object]:
         return payload
 
 
+SEARCH_RESULTS_LOG_NAME = "search_results_logging.jsonl"
+SEARCH_RESULTS_LOG_LIMIT = 50
+
+
+def _jsonable(value):
+    if hasattr(value, "model_dump"):
+        return _jsonable(value.model_dump(mode="json"))
+    if hasattr(value, "dict"):
+        return _jsonable(value.dict())
+    if isinstance(value, dict):
+        return {str(key): _jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_jsonable(item) for item in value]
+    return value
+
+
+def _model_copy_compat(value, update: dict):
+    if hasattr(value, "model_copy"):
+        return value.model_copy(update=update)
+    if hasattr(value, "copy"):
+        return value.copy(update=update)
+    raise TypeError(f"Unsupported Pydantic model type: {type(value)!r}")
+
+
+def _search_results_log_path() -> Path:
+    runtime_dir = Path(
+        os.environ.get(
+            "WTK_AI_RUNTIME_DIR",
+            "/srv/wanttoknow/data/ai",
+        )
+    )
+    return runtime_dir / SEARCH_RESULTS_LOG_NAME
+
+
+def _append_search_results_log(
+    *,
+    request: SearchRequest,
+    result: SearchResponse,
+) -> None:
+    # Privacy-minimized record for one completed first-page search.
+    log_path = _search_results_log_path()
+    lock_path = log_path.with_name(log_path.name + ".lock")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    top_results = [
+        {
+            "rank": int(item.rank),
+            "ref_id": int(item.ref_id),
+            "score": float(item.score),
+            "family": item.family,
+            "record_type": item.record_type,
+        }
+        for item in result.results[:SEARCH_RESULTS_LOG_LIMIT]
+    ]
+
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "query": result.query,
+        "canonical_query": getattr(result, "canonical_query", result.query),
+        "normalized_query": result.normalized_query,
+        "query_mode": result.query_mode,
+        "query_replacements": _jsonable(
+            getattr(result, "query_replacements", [])
+        ),
+        "total": int(result.total),
+        "request_limit": int(request.limit),
+        "request_offset": int(request.offset),
+        "logged_result_count": len(top_results),
+        "top_results": top_results,
+        "filters": _jsonable(result.filters),
+        "weights": _jsonable(result.weights),
+    }
+
+    line = json.dumps(
+        record,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ) + "\n"
+
+    with FileLock(str(lock_path), timeout=1):
+        with log_path.open("a", encoding="utf-8", newline="") as handle:
+            handle.write(line)
+            handle.flush()
+
+
+def _expanded_logging_request(request: SearchRequest) -> SearchRequest:
+    if request.offset != 0 or request.limit >= SEARCH_RESULTS_LOG_LIMIT:
+        return request
+
+    return _model_copy_compat(
+        request,
+        {"limit": SEARCH_RESULTS_LOG_LIMIT},
+    )
+
+
+def _client_search_response(
+    *,
+    request: SearchRequest,
+    result: SearchResponse,
+) -> SearchResponse:
+    # Preserve the browser-requested page after collecting up to 50 rows.
+    if request.offset != 0 or result.limit == request.limit:
+        return result
+
+    return _model_copy_compat(
+        result,
+        {
+            "offset": int(request.offset),
+            "limit": int(request.limit),
+            "has_more": int(result.total) > int(request.offset) + int(request.limit),
+            "results": list(result.results[: request.limit]),
+        },
+    )
+
+
 @router.post("", response_model=SearchResponse)
 async def search(request: SearchRequest, response: Response) -> SearchResponse:
     response.headers["Cache-Control"] = "no-store"
 
     try:
-        return await run_in_threadpool(_search_sync, request)
+        search_request = _expanded_logging_request(request)
+        result = await run_in_threadpool(_search_sync, search_request)
+
+        # Log only first-page searches. Load More calls do not create
+        # duplicate query records. Logging is best-effort and can never
+        # turn a successful search into an API failure.
+        if request.offset == 0:
+            try:
+                await run_in_threadpool(
+                    _append_search_results_log,
+                    request=request,
+                    result=result,
+                )
+            except Exception:
+                logger.exception("Search results log append failed")
+
+        return _client_search_response(
+            request=request,
+            result=result,
+        )
+
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except FileNotFoundError as exc:
