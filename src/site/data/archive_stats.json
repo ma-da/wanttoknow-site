@@ -1,67 +1,67 @@
 {
-  "article_count": 14435,
+  "article_count": 14455,
   "date_range": {
     "first": "1904-03-27",
-    "last": "2026-09-30"
+    "last": "2026-11-02"
   },
-  "dated_article_count": 14435,
+  "dated_article_count": 14455,
   "undated_article_count": 0,
   "category_count": 92,
-  "publisher_group_count": 694,
-  "articles_with_images": 1685,
-  "articles_with_related": 14435,
+  "publisher_group_count": 696,
+  "articles_with_images": 1706,
+  "articles_with_related": 14455,
   "categories": {
-    "governmentcorruption": 6683,
-    "corporatecorruption": 2894,
-    "inspirational": 2817,
-    "health": 2312,
+    "governmentcorruption": 6687,
+    "corporatecorruption": 2903,
+    "inspirational": 2822,
+    "health": 2317,
     "intelligenceagency": 1578,
     "war": 1414,
-    "militarycorruption": 1173,
+    "militarycorruption": 1174,
     "terrorism": 1158,
     "secrecy": 1048,
     "civilliberties": 1026,
-    "sexabusescandals": 899,
+    "sexabusescandals": 905,
     "financial": 789,
-    "privacy": 760,
-    "coronavirus": 731,
-    "massmedia": 677,
-    "pharmaceuticalcorruption": 561,
+    "privacy": 762,
+    "coronavirus": 732,
+    "massmedia": 679,
+    "pharmaceuticalcorruption": 564,
     "911": 510,
     "bigbrother": 484,
     "newenergy": 475,
-    "food-corruption": 467,
+    "food-corruption": 468,
     "bankbailout": 442,
     "corruptioninscience": 418,
     "incomeinequality": 418,
     "ufos": 398,
-    "elections": 343,
+    "elections": 344,
     "police-corruption": 332,
     "natureofreality": 282,
     "vaccines": 279,
     "mindcontrol": 274,
+    "prisonscorruption": 271,
     "geneticallymodifiedorganisms": 269,
-    "prisonscorruption": 269,
-    "coronavirus-vaccine-problems": 260,
-    "court-judicial-corruption": 221,
-    "newenergyinventions": 217,
-    "healing-our-relationships": 203,
-    "big-tech": 202,
+    "coronavirus-vaccine-problems": 261,
+    "court-judicial-corruption": 222,
+    "newenergyinventions": 220,
+    "big-tech": 206,
+    "healing-our-relationships": 204,
     "healing-our-earth": 185,
-    "jeffrey-epstein": 177,
+    "jeffrey-epstein": 178,
     "nuclear_power": 162,
     "mindalteringdrugs": 158,
     "toxic-chemicals": 158,
     "globalwarming": 148,
     "healing-our-bodies": 139,
     "assassinations": 138,
-    "mental-health": 136,
-    "AI": 134,
+    "mental-health": 138,
+    "AI": 136,
     "secretsocieties": 114,
     "censorship": 108,
-    "tech-for-good": 106,
+    "tech-for-good": 108,
+    "reimagining-the-economy": 99,
     "biotech-dangers": 98,
-    "reimagining-the-economy": 96,
     "repairing-our-criminal-justice-system": 95,
     "avianflubird": 91,
     "warfare-tech": 90,
@@ -89,29 +89,29 @@
     "factory-farming": 39,
     "power-of-art": 38,
     "sex-abuse-doctors": 30,
+    "ending-human-trafficking": 29,
     "abledanger": 28,
-    "ending-human-trafficking": 28,
+    "grassroots-alternative-systems": 27,
     "massanimaldeaths": 27,
-    "grassroots-alternative-systems": 26,
     "microcreditmicroloans": 25,
     "sibeledmonds": 23,
     "chemtrails": 20,
     "microplastics-solutions": 17,
     "davidraygriffin": 16,
     "stevenjones": 12,
+    "transgender-medicine": 11,
     "zika-virus": 11,
-    "transgender-medicine": 10,
     "rothschilds-family": 8,
     "londonbombings": 7
   },
   "publishing_groups": {
     "new-york-times": {
       "name": "New York Times",
-      "count": 1675
+      "count": 1677
     },
     "the-guardian": {
       "name": "The Guardian",
-      "count": 1371
+      "count": 1374
     },
     "washington-post": {
       "name": "Washington Post",
@@ -135,7 +135,7 @@
     },
     "cbs": {
       "name": "CBS",
-      "count": 422
+      "count": 423
     },
     "the-intercept": {
       "name": "The Intercept",
@@ -153,12 +153,12 @@
       "name": "NPR",
       "count": 242
     },
-    "msnbc": {
-      "name": "MSNBC",
-      "count": 241
-    },
     "the-telegraph": {
       "name": "The Telegraph",
+      "count": 242
+    },
+    "msnbc": {
+      "name": "MSNBC",
       "count": 241
     },
     "nbc": {
@@ -199,7 +199,7 @@
     },
     "reuters": {
       "name": "Reuters",
-      "count": 135
+      "count": 136
     },
     "wall-street-journal": {
       "name": "Wall Street Journal",
@@ -215,7 +215,7 @@
     },
     "new-york-post": {
       "name": "New York Post",
-      "count": 126
+      "count": 127
     },
     "chicago-tribune": {
       "name": "Chicago Tribune",
@@ -271,7 +271,7 @@
     },
     "wired": {
       "name": "Wired",
-      "count": 56
+      "count": 58
     },
     "rolling-stone": {
       "name": "Rolling Stone",
@@ -291,7 +291,7 @@
     },
     "associated-press": {
       "name": "Associated Press",
-      "count": 43
+      "count": 45
     },
     "seattle-times": {
       "name": "Seattle Times",
@@ -341,6 +341,10 @@
       "name": "Sacramento Bee",
       "count": 31
     },
+    "us-right-to-know": {
+      "name": "US Right to Know",
+      "count": 29
+    },
     "atlanta-journal-constitution": {
       "name": "Atlanta Journal-Constitution",
       "count": 28
@@ -355,10 +359,6 @@
     },
     "toronto-star": {
       "name": "Toronto Star",
-      "count": 28
-    },
-    "us-right-to-know": {
-      "name": "US Right to Know",
       "count": 28
     },
     "the-economist": {
@@ -381,6 +381,10 @@
       "name": "Quincy Center for Responsible Statecraft",
       "count": 23
     },
+    "the-marshall-project": {
+      "name": "The Marshall Project",
+      "count": 23
+    },
     "mother-jones": {
       "name": "Mother Jones",
       "count": 22
@@ -393,13 +397,13 @@
       "name": "Salon",
       "count": 22
     },
-    "the-marshall-project": {
-      "name": "The Marshall Project",
-      "count": 22
-    },
     "washington-times": {
       "name": "Washington Times",
       "count": 22
+    },
+    "bmj": {
+      "name": "The BMJ",
+      "count": 20
     },
     "jacobin": {
       "name": "Jacobin",
@@ -412,10 +416,6 @@
     "salt-lake-tribune": {
       "name": "Salt Lake Tribune",
       "count": 20
-    },
-    "bmj": {
-      "name": "The BMJ",
-      "count": 19
     },
     "globe-and-mail": {
       "name": "The Globe and Mail",
@@ -525,6 +525,10 @@
       "name": "Kansas City Star",
       "count": 10
     },
+    "politico": {
+      "name": "Politico",
+      "count": 10
+    },
     "san-jose-mercury-news": {
       "name": "San Jose Mercury News",
       "count": 10
@@ -551,10 +555,6 @@
     },
     "new-zealand-herald": {
       "name": "New Zealand Herald",
-      "count": 9
-    },
-    "politico": {
-      "name": "Politico",
       "count": 9
     },
     "public-on-substack": {
@@ -1119,6 +1119,10 @@
     },
     "re-generation": {
       "name": "Re-Generation",
+      "count": 2
+    },
+    "real-clear-investigations": {
+      "name": "Real Clear Investigations",
       "count": 2
     },
     "san-diego-tribune": {
@@ -1709,6 +1713,10 @@
       "name": "Harvard University Gazette",
       "count": 1
     },
+    "hawaii-public-radio": {
+      "name": "Hawaii Public Radio",
+      "count": 1
+    },
     "hawaii-tribune-herald": {
       "name": "Hawaii Tribune-Herald",
       "count": 1
@@ -2029,6 +2037,10 @@
       "name": "Michigan Live",
       "count": 1
     },
+    "midstory": {
+      "name": "Midstory",
+      "count": 1
+    },
     "military-times": {
       "name": "Military Times",
       "count": 1
@@ -2311,10 +2323,6 @@
     },
     "readers-digest": {
       "name": "Readers Digest",
-      "count": 1
-    },
-    "real-clear-investigations": {
-      "name": "Real Clear Investigations",
       "count": 1
     },
     "real-news-network": {
@@ -2950,15 +2958,15 @@
     "2014": 814,
     "2015": 813,
     "2016": 800,
-    "2017": 751,
+    "2017": 752,
     "2018": 634,
-    "2019": 508,
+    "2019": 509,
     "2020": 615,
     "2021": 589,
     "2022": 503,
     "2023": 618,
     "2024": 663,
-    "2025": 584,
-    "2026": 273
+    "2025": 587,
+    "2026": 288
   }
 }

@@ -53,7 +53,7 @@ async function loadJsonl(url) {
     return ARTICLE_INDEX_CACHE.get(url);
   }
 
-  const request = fetch(url)
+  const request = fetch(url, { cache: "no-cache" })
     .then(async (response) => {
       if (!response.ok) {
         throw new Error(
@@ -889,7 +889,7 @@ class WtkNewsFeed extends HTMLElement {
      ------------------------------------------------------------------------ */
 
   get sourceUrl() {
-    return this.getAttribute("src") || "/data/article-index.jsonl";
+    return this.getAttribute("src") || "/data/article-index.jsonl?v=20261102-2";
   }
 
 
@@ -1222,6 +1222,27 @@ class WtkNewsFeed extends HTMLElement {
     const wantedTags = this.selectedTags;
 
     let results = this.articles.slice();
+
+    const excludedTags = String(
+      this.getAttribute("exclude-tags") || ""
+    )
+      .split(",")
+      .map((tag) => tag.trim().toLowerCase())
+      .filter(Boolean);
+
+    if (excludedTags.length) {
+      results = results.filter((article) => {
+        const articleTags = new Set(
+          (article.tags || []).map(
+            (tag) => String(tag).toLowerCase()
+          )
+        );
+
+        return !excludedTags.some(
+          (tag) => articleTags.has(tag)
+        );
+      });
+    }
 				if (this.minPriority !== null) {
 						results = results.filter(
 								(article) =>
@@ -1573,13 +1594,18 @@ class WtkNewsFeed extends HTMLElement {
     meta.append(publisherElement);
 
 
-    if (article.date) {
+    const displayDate =
+      this.sortMode === "posted"
+        ? (article.posted_date || article.date)
+        : article.date;
+
+    if (displayDate) {
       const time =
         document.createElement("time");
 
-      time.dateTime = article.date;
+      time.dateTime = displayDate;
       time.textContent =
-        formatDate(article.date);
+        formatDate(displayDate);
 
       meta.append(time);
     }

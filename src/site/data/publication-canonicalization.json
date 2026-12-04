@@ -4580,6 +4580,18 @@
       "display_name": "KUNM",
       "retain_legacy_as_detail": true,
       "aliases": []
+    },
+    "hawaii-public-radio": {
+      "slug": "hawaii-public-radio",
+      "display_name": "Hawaii Public Radio",
+      "retain_legacy_as_detail": true,
+      "aliases": []
+    },
+    "midstory": {
+      "slug": "midstory",
+      "display_name": "Midstory",
+      "retain_legacy_as_detail": true,
+      "aliases": []
     }
   },
   "legacy_lookup": {
@@ -5555,7 +5567,9 @@
     "Powermag": "powermag",
     "The Banner": "the-banner",
     "Aeon": "aeon",
-    "KUNM": "kunm"
+    "KUNM": "kunm",
+    "Hawaii Public Radio": "hawaii-public-radio",
+    "Midstory": "midstory"
   },
   "schema": {
     "publication_group_slug": "Stable machine-facing identifier used for filtering, indexing, URLs, APIs, and admin values.",

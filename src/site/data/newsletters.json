@@ -1,7 +1,54 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-28T15:11:39+00:00",
+  "updated_at": "2026-11-03T22:20:33+00:00",
   "newsletters": [
+    {
+      "schema_version": 1,
+      "newsletter_id": "2026-11-03",
+      "issue_date": "2026-11-03",
+      "status": "published",
+      "template_key": "standard",
+      "title": "Epstein Survivor Testifies About Disturbing Experiments at Zorro Ranch",
+      "headlines": [
+        "Epstein Survivor Testifies About Disturbing Experiments at Zorro Ranch",
+        "Big Tech Organizes School Field Trips to Data Centers",
+        "Young Women Heal From Trauma"
+      ],
+      "regular_preview_items": [
+        "Epstein survivor alleges childhood torture, forced drowning, and implanted tracking devices at New Mexico ranch",
+        "more details on Jeffrey Epstein's payments to police officers to stand guard while he abused women and girls in his fake office",
+        "women in Korea beginning for the first time to sue the US military over its longstanding support for sex trafficking on military bases",
+        "how Big Tech manipulates education in the US at every level, including organizing school field trips to promote data centers",
+        "how Big Tech has co-opted cultural institutions like the Girl Scouts and Sesame Street",
+        "the CEO of a treatment center for youth arrested while attempting to meet a child for sex",
+        "a Canberra youth detention facility that featured a chicken shed used for raping the child inmates",
+        "mental health facilities with little oversight that imprison kids and subject them to sexual violence and other forms of abuse"
+      ],
+      "inspiring_preview_items": [
+        "a holistic approach to trauma recovery helping young trafficking survivors repair their lives",
+        "how a friendly child brought his neighbors together into a community, and more!"
+      ],
+      "special_note_markdown": "",
+      "regular_article_ids": [
+        "14698",
+        "14699",
+        "14702",
+        "14703",
+        "14704",
+        "14701",
+        "14706",
+        "14700",
+        "14705"
+      ],
+      "inspiring_article_ids": [
+        "14707",
+        "14708",
+        "13807"
+      ],
+      "browser_url": "https://www.wanttoknow.info/newsletter-archive.html?issue=2026-11-03",
+      "published_at": "2026-11-03T22:20:33+00:00",
+      "updated_at": "2026-11-03T22:20:33+00:00"
+    },
     {
       "schema_version": 1,
       "newsletter_id": "2026-10-27",
