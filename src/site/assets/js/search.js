@@ -850,6 +850,7 @@
 		}
 
   function parseWeight(value, fallback) {
+    if (value === null || value === "") return fallback;
     const number = Number(value);
 
     if (!Number.isFinite(number)) {
